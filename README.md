@@ -19,33 +19,61 @@ last coin is picked up. One level, no lose state.
 
 ## Requirements
 
-- A C++ compiler (tested with g++ 11, C++17)
-- OpenGL and GLU
-- FreeGLUT
+- Visual Studio 2022 or 2019 with the **Desktop development with C++** workload
+- FreeGLUT for Windows, the MSVC package
 - `stb_image.h` is already in the project, nothing to download
 
-## Build
+## Build in Visual Studio (Windows)
 
-Windows, MSYS2 / MinGW (the setup used for the course):
+### Install FreeGLUT once
 
-```
-g++ *.cpp -o MazeEscape3D.exe -lfreeglut -lopengl32 -lglu32
-```
+1. Open https://www.transmissionzero.co.uk/software/freeglut-devel/ in a browser.
+2. Under "Pre-compiled Windows binaries", download the MSVC package (`freeglut-MSVC-....zip`).
+3. Unzip it. You get a folder named `freeglut` that contains `bin`, `include` and `lib`.
+4. Move that folder to `C:\freeglut`.
+5. Check that `C:\freeglut\include\GL\freeglut.h` exists. That is the header the project includes.
+6. Check that `C:\freeglut\lib\x64\freeglut.lib` exists. Use the `x86` folder instead if you build a 32-bit project.
+7. Copy `C:\freeglut\bin\x64\freeglut.dll` into the project folder, the one that holds `main.cpp`.
 
-Linux:
+### Create the project
+
+8. Open Visual Studio, choose **Create a new project**, pick **Empty Project** (C++), name it `MazeEscape3D`.
+9. In Solution Explorer, right-click **Source Files** → **Add** → **Existing Item**, and select all nine `.cpp` files: `main.cpp`, `Game.cpp`, `Maze.cpp`, `Player.cpp`, `Camera.cpp`, `Collision.cpp`, `Animation.cpp`, `Texture.cpp`, `Lighting.cpp`.
+10. Right-click **Header Files** → **Add** → **Existing Item**, and select every `.h` file plus `stb_image.h`.
+11. Copy the `assets` folder into the project folder, next to the `.vcxproj` file. The program loads the textures from `assets\` with a relative path.
+
+### Project properties
+
+12. Right-click the project name in Solution Explorer → **Properties**.
+13. At the top, set **Configuration** to **All Configurations** and **Platform** to **x64**.
+14. Go to **C/C++** → **General** → **Additional Include Directories** → **<Edit...>** → add `C:\freeglut\include` → OK.
+15. Go to **Linker** → **General** → **Additional Library Directories** → **<Edit...>** → add `C:\freeglut\lib\x64` → OK.
+16. Go to **Linker** → **Input** → **Additional Dependencies** → **<Edit...>** → add these three on separate lines: `freeglut.lib`, `opengl32.lib`, `glu32.lib` → OK.
+17. Click **Apply**, then **OK**.
+
+### Build and run
+
+18. **Build** → **Build Solution** (Ctrl+Shift+B). The Output window should end with "Build succeeded".
+19. **Debug** → **Start Without Debugging** (Ctrl+F5). The 1280 × 720 window opens in the start cell.
+
+### If something goes wrong
+
+- "freeglut.dll was not found" when the program starts: step 7 was skipped. Copy the dll into the folder that holds the `.exe` (usually `x64\Debug`).
+- "Cannot open include file: GL/glut.h": step 14 was skipped, or the FreeGLUT folder is not at `C:\freeglut`.
+- The maze comes out white with no textures: the program was started from another folder. Keep `assets` next to the `.exe`, or set **Debugging** → **Working Directory** to `$(ProjectDir)`.
+- A long list of "unresolved external symbol": step 16 was skipped, or the library folder in step 15 does not match the platform chosen in step 13.
+
+## Build on Linux (optional)
 
 ```
 g++ *.cpp -o maze -lGL -lGLU -lglut -lm
 ```
 
-Visual Studio Code: the same command works as a build task, or point `launch.json` at the
-produced `.exe`. There is no CMake file, the project is a plain list of source files.
-
 ## Run
 
-Run the executable from the project folder. The textures are loaded from `assets/` with a
-relative path, so starting the program from somewhere else leaves the maze white and prints
-a message for each missing image.
+Start the program from the project folder, or from the folder that holds `assets/`. The
+textures are loaded with a relative path, so any other working directory leaves the maze
+white and prints one message per missing image.
 
 ## Files
 
@@ -62,7 +90,6 @@ a message for each missing image.
 | `Lighting.h` / `Lighting.cpp` | global light and the wall torches |
 | `Constants.h` | the shared constants every part uses |
 | `assets/` | wall, floor, door and coin images |
-| `docs/` | one document per part of the project |
 | `screenshots/` | renders of the finished game |
 
 ## How a frame works
