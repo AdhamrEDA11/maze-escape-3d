@@ -174,6 +174,10 @@ The frame step is capped at 0.1 s, so a stall cannot push the player through a w
 
 ## Documentation
 
-The course submission includes one short document per part of the project: the maze, the player
-and camera, lighting and textures, collision and animation, and the game loop. They are Arabic
-and stay with the submission copy.
+Each part has a short document describing how it was built:
+
+- [01-Maze.pdf](docs/01-Maze.pdf) — the maze map, dimensions, and world coordinates.
+- [02-Player-Camera.pdf](docs/02-Player-Camera.pdf) — player movement and first-person camera controls.
+- [03-Lighting-Texture.pdf](docs/03-Lighting-Texture.pdf) — texture loading and the maze lighting setup.
+- [04-Collision-Animation.pdf](docs/04-Collision-Animation.pdf) — wall collision, coin pickup, and door animation.
+- [05-Game-Integration.pdf](docs/05-Game-Integration.pdf) — window setup, game loop, and how the parts work together.
